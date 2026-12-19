@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مدرسة البيت</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff6e6,#141a2a);--card:light-dark(#ffffff,#1f2740);--ink:light-dark(#1b2236,#f4f1ea);--soft:light-dark(#5b6378,#b7bdd0);--line:light-dark(#f0e2c6,#2e3856);
+--lang:#ff7043;--sci:#1e9fd6;--math:#7c4dff;--sun:#ffc531;--c:var(--sun)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 Tajawal,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.big{font-family:"Baloo Bhaijaan 2",Tajawal,sans-serif;line-height:1.15;margin:0}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
+button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--c);color:#1b2236}
+.top h2{flex:1;font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{display:flex;align-items:center;gap:6px;min-height:46px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.75);font-weight:800;font-size:16px;color:#1b2236}
+.ib svg{width:22px;height:22px}
+main{max-width:860px;margin:0 auto;padding:18px 16px 40px}
+.hero{background:var(--sun);color:#1b2236;padding:26px 18px 30px;text-align:center}
+.hero h1{font-size:clamp(38px,11vw,56px)}
+.hero p{margin:6px 0 0;font-size:18px;font-weight:500}
+.subs{display:grid;gap:16px;margin-top:-14px}
+.sub{display:flex;align-items:center;gap:16px;padding:18px;border-radius:26px;color:#fff;text-align:start;box-shadow:0 6px 0 rgba(0,0,0,.18);min-height:118px}
+.sub:active,.opt:active,.gr:active,.tp:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.sub .art{flex:none;width:86px;height:86px;border-radius:22px;background:rgba(255,255,255,.22);display:grid;place-items:center}
+.sub .art svg{width:66px;height:66px}
+.sub b{display:block;font-family:"Baloo Bhaijaan 2",Tajawal,sans-serif;font-size:36px;line-height:1.1}
+.sub span{font-size:16px;opacity:.95}
+.lang{background:var(--lang)}.sci{background:var(--sci)}.math{background:var(--math)}
+.note{font-size:14px;color:var(--soft);text-align:center;margin-top:22px}
+.ask{font-size:24px;font-weight:800;margin:6px 0 16px;text-align:center}
+.opts{display:grid;gap:14px}
+.opt{padding:22px 18px;border-radius:22px;background:var(--card);border:3px solid var(--c);box-shadow:0 6px 0 var(--c);text-align:start;display:block;width:100%}
+.opt b{display:block;font-size:26px;font-family:"Baloo Bhaijaan 2",Tajawal,sans-serif;line-height:1.2}
+.opt span{color:var(--soft);font-size:16px}
+.grades{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.gr{aspect-ratio:1.25;border-radius:22px;background:var(--c);color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.2);display:grid;place-content:center;gap:2px}
+.gr .n{font-family:"Baloo Bhaijaan 2",Tajawal,sans-serif;font-size:48px;line-height:1}
+.gr span{font-size:18px;font-weight:700}
+.tps{display:grid;gap:12px}
+.tp{display:flex;align-items:center;gap:14px;width:100%;padding:16px;border-radius:20px;background:var(--card);border:2px solid var(--line);text-align:start;box-shadow:0 4px 0 var(--line)}
+.tp i{flex:none;width:44px;height:44px;border-radius:50%;background:var(--c);color:#fff;font-style:normal;font-weight:800;display:grid;place-items:center;font-size:20px}
+.tp b{font-size:20px}
+.lesson h1{font-size:clamp(30px,8vw,42px);margin-bottom:6px}
+.tag{display:inline-block;padding:2px 12px;border-radius:999px;background:var(--c);color:#fff;font-size:14px;font-weight:700;margin-bottom:10px}
+.txt{background:var(--card);border-radius:24px;padding:18px 20px;border:2px solid var(--line);font-size:21px;line-height:1.9}
+.txt span{border-radius:8px;transition:background .2s}
+.txt span.on{background:color-mix(in srgb,var(--c) 30%,transparent)}
+.ex{margin-top:14px;padding:14px 18px;border-radius:18px;background:color-mix(in srgb,var(--c) 14%,var(--card));font-size:22px;font-weight:700;text-align:center}
+.ex small{display:block;font-size:14px;font-weight:500;color:var(--soft)}
+.talk{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;margin:18px 0 6px;min-height:76px;border-radius:999px;background:var(--c);color:#fff;font-size:30px;font-weight:800;font-family:"Baloo Bhaijaan 2",Tajawal,sans-serif;box-shadow:0 6px 0 rgba(0,0,0,.22)}
+.talk svg{width:36px;height:36px}
+.talk.on{background:#e53935}
+.vinfo{text-align:center;font-size:14px;color:var(--soft)}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.sbtn{min-height:56px;border-radius:18px;background:var(--card);border:2px solid var(--c);font-weight:800;font-size:18px;padding:8px 12px}
+.sbtn[disabled]{opacity:.4}
+.ai{margin-top:18px;padding:16px 18px;border-radius:22px;border:2px dashed var(--c);background:var(--card)}
+.ai h3{font-size:20px;margin-bottom:6px}
+.ai p{margin:0;font-size:19px;white-space:pre-line}
+.ai .sbtn{width:100%;margin-top:10px}
+.eq{direction:ltr;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px;padding:30px 10px;border-radius:28px;background:var(--card);border:3px solid var(--c);font-family:"Baloo Bhaijaan 2",Tajawal,sans-serif;font-size:clamp(34px,12vw,70px);line-height:1.1}
+.eq .q{min-width:1.3em;padding:0 .2em;border-radius:14px;background:color-mix(in srgb,var(--c) 20%,transparent);color:var(--c);text-align:center}
+.eq .q.shown{background:#2fbf71;color:#fff}
+.lat{direction:ltr;text-align:center;color:var(--soft);font-size:18px;margin-top:8px}
+.lvl{display:block;text-align:center;font-weight:800;margin-bottom:10px}
+.show{width:100%;margin-top:16px;min-height:72px;border-radius:22px;background:#2fbf71;color:#fff;font-size:28px;font-weight:800;font-family:"Baloo Bhaijaan 2",Tajawal,sans-serif;box-shadow:0 6px 0 rgba(0,0,0,.2)}
+.new{display:grid;gap:12px;margin-top:14px}
+.new button{min-height:68px;border-radius:22px;font-size:22px;font-weight:800;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.2)}
+.easy{background:var(--sci)}.hard{background:#e53935}
+.letters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.lt{aspect-ratio:1;border-radius:20px;background:var(--card);border:3px solid var(--line);font-family:"Baloo Bhaijaan 2",Tajawal,sans-serif;font-size:clamp(36px,10vw,52px);line-height:1;box-shadow:0 4px 0 var(--line)}
+.lt.sel{background:var(--c);color:#fff;border-color:var(--c)}
+.lcard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;padding:16px;border-radius:26px;background:var(--c);color:#fff}
+.lcard .gl{font-family:"Baloo Bhaijaan 2",Tajawal,sans-serif;font-size:96px;line-height:1;width:120px;height:120px;border-radius:24px;background:rgba(255,255,255,.2);display:grid;place-items:center}
+.lcard b{font-size:26px;display:block}
+.lcard .w{font-size:30px;font-weight:800}
+.hk{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.hk button{min-width:58px;min-height:52px;border-radius:14px;background:rgba(255,255,255,.9);color:#1b2236;font-size:28px;font-family:"Baloo Bhaijaan 2",Tajawal,sans-serif}
+.recb{margin-top:14px;padding:16px;border-radius:22px;background:var(--card);border:2px solid var(--line);text-align:center}
+.recb p{margin:8px 0 0;font-size:15px;color:var(--soft)}
+.recb .ok{color:#2fbf71;font-weight:800;font-size:18px;margin:0 0 10px}
+.rbtn{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:64px;border-radius:999px;background:#e53935;color:#fff;font-size:24px;font-weight:800;font-family:"Baloo Bhaijaan 2",Tajawal,sans-serif;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.2)}
+.rbtn svg{width:30px;height:30px}
+.rlink{position:relative;display:inline-block;margin-top:10px;padding:10px 14px;min-height:44px;font-weight:700;text-decoration:underline;cursor:pointer}
+.recb .row{margin-top:0}
+.recb label.sbtn{position:relative;display:grid;place-items:center;cursor:pointer}
+.fi{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
+.pr{position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;flex-direction:column}
+.pr .pt{flex:1;overflow:auto;padding:18px 18px 8px}
+.pr h3{font-size:20px;color:var(--soft);margin-bottom:10px}
+.pr .big p{margin:0 0 14px;font-size:clamp(26px,7.5vw,38px);line-height:1.6;font-weight:700}
+.pr .ctl{padding:12px 16px 20px;border-top:2px solid var(--line);background:var(--card);display:grid;gap:10px}
+.pr .tip{margin:0;font-size:15px;color:var(--soft);text-align:center}
+.pr .steps{margin:0;padding-inline-start:20px;font-size:15px;color:var(--soft)}
+.recnow{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:800;color:#e53935;font-size:20px}
+.recnow i{width:16px;height:16px;border-radius:50%;background:#e53935;animation:bl 1s infinite}
+@keyframes bl{50%{opacity:.2}}
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+.sheet>div{width:100%;max-width:560px;max-height:85vh;overflow:auto;background:var(--bg);border-radius:26px 26px 0 0;padding:20px 16px 28px}
+.sheet h3{font-size:24px;margin-bottom:4px}
+.vl{display:grid;gap:8px;margin:12px 0}
+.vl button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:54px;padding:8px 14px;border-radius:16px;background:var(--card);border:2px solid var(--line);text-align:start;font-weight:700}
+.vl button.sel{border-color:var(--sun);background:color-mix(in srgb,var(--sun) 25%,var(--card))}
+.vl small{color:var(--soft);font-weight:500}
+.vl .pl{display:flex;align-items:center;gap:4px;flex:none;padding:6px 12px;border-radius:999px;background:var(--sun);color:#1b2236;font-weight:800}
+.vl .pl svg{width:18px;height:18px}
+.close{width:100%;min-height:56px;border-radius:18px;background:var(--sun);color:#1b2236;font-weight:800;font-size:20px;margin-top:6px}
+@media(min-width:640px){.subs{grid-template-columns:repeat(3,minmax(0,1fr))}.sub{flex-direction:column;text-align:center}.grades{grid-template-columns:repeat(3,minmax(0,1fr))}.letters{grid-template-columns:repeat(7,minmax(0,1fr))}.opts{grid-template-columns:repeat(2,minmax(0,1fr))}.new{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"><div class="hero"><h1>مدرسة البيت</h1><p>نتعلم مع بعض</p></div></div>
+<div id="sheet"></div>
+<script>
+{
+let V={v:'home'},stack=[];
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const GN=['الأول','الثاني','الثالث','الرابع','الخامس','السادس'];
+
+/* ===== المحتوى: شرح مبسط مكتوب لهذا التطبيق ===== */
+const T=(t,x,e)=>({t,x,e});
+const DATA={
+math:[
+[T('الأعداد من ١ إلى ١٠',['نعدّ الأشياء بالأعداد.','واحد، اثنان، ثلاثة، أربعة، خمسة، ستة، سبعة، ثمانية، تسعة، عشرة.','إذا عندنا ثلاث تفاحات نكتب العدد ثلاثة.','كل عدد أكبر من العدد الذي قبله بواحد.'],'١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩ ١٠'),
+ T('الجمع',['الجمع يعني أن نضع الأشياء مع بعضها.','علامة الجمع اسمها زائد.','إذا عندي تفاحتان وأخذت تفاحة واحدة، يصير عندي ثلاث تفاحات.','نقول: اثنان زائد واحد يساوي ثلاثة.'],'٢ + ١ = ٣'),
+ T('الطرح',['الطرح يعني أن نأخذ من الأشياء فتقلّ.','علامة الطرح اسمها ناقص.','إذا عندي خمس حبات حلوى وأكلت حبتين، يبقى عندي ثلاث.','نقول: خمسة ناقص اثنين يساوي ثلاثة.'],'٥ − ٢ = ٣'),
+ T('الأشكال الهندسية',['الدائرة شكل مستدير مثل الصحن.','المربع له أربعة أضلاع متساوية مثل البلاطة.','المثلث له ثلاثة أضلاع مثل قطعة البيتزا.','المستطيل له ضلعان طويلان وضلعان قصيران مثل الباب.'],'دائرة • مربع • مثلث • مستطيل'),
+ T('المقارنة بين الأعداد',['نقارن لنعرف أي عدد أكبر وأي عدد أصغر.','العدد سبعة أكبر من العدد أربعة.','العدد اثنان أصغر من العدد ستة.','إذا كان العددان مثل بعض نقول: يساوي.'],'٧ > ٤     ٢ < ٦     ٥ = ٥')],
+[T('الآحاد والعشرات',['كل عدد من رقمين فيه آحاد وعشرات.','في العدد خمسة وثلاثين: الخمسة في منزلة الآحاد، والثلاثة في منزلة العشرات.','ثلاث عشرات تساوي ثلاثين.','ثلاثون وخمسة تساوي خمسة وثلاثين.'],'٣٥ = ٣٠ + ٥'),
+ T('الجمع مع إعادة التجميع',['نجمع الآحاد أولًا، ثم نجمع العشرات.','إذا صار مجموع الآحاد عشرة أو أكثر، نحمل واحدًا إلى العشرات.','مثال: ثمانية وعشرون زائد أربعة عشر.','ثمانية زائد أربعة تساوي اثني عشر، نكتب اثنين ونحمل واحدًا.','فيكون الجواب اثنين وأربعين.'],'٢٨ + ١٤ = ٤٢'),
+ T('النقود',['الريال هو عملة السعودية.','في الريال الواحد مئة هللة.','عندنا أوراق نقدية مثل خمسة ريالات وعشرة ريالات وخمسين ريالًا ومئة ريال.','إذا اشتريت عصيرًا بثلاثة ريالات ودفعت خمسة، يرجع لك ريالان.'],'١ ريال = ١٠٠ هللة'),
+ T('الساعة والوقت',['الساعة فيها عقربان.','العقرب القصير يدل على الساعات.','العقرب الطويل يدل على الدقائق.','إذا كان العقرب الطويل على الاثني عشر والقصير على الثلاثة، فالساعة ثلاث تمامًا.','في الساعة الواحدة ستون دقيقة.'],'١ ساعة = ٦٠ دقيقة'),
+ T('الأعداد الزوجية والفردية',['العدد الزوجي نقسمه إلى مجموعتين متساويتين.','الأعداد الزوجية تنتهي بصفر أو اثنين أو أربعة أو ستة أو ثمانية.','العدد الفردي يبقى منه واحد إذا قسمناه على اثنين.','الأعداد الفردية تنتهي بواحد أو ثلاثة أو خمسة أو سبعة أو تسعة.'],'زوجي: ٢ ٤ ٦     فردي: ١ ٣ ٥')],
+[T('الضرب',['الضرب هو جمع العدد نفسه أكثر من مرة.','ثلاثة في أربعة يعني: أربعة زائد أربعة زائد أربعة.','والجواب اثنا عشر.','حفظ جدول الضرب يجعل الحل أسرع.'],'٣ × ٤ = ١٢'),
+ T('القسمة',['القسمة تعني توزيع الأشياء بالتساوي.','إذا عندنا اثنتا عشرة حبة تمر، ووزعناها على ثلاثة أشخاص، يأخذ كل واحد أربع حبات.','القسمة عكس الضرب.','لأن ثلاثة في أربعة تساوي اثني عشر.'],'١٢ ÷ ٣ = ٤'),
+ T('الكسور',['الكسر جزء من شيء كامل.','إذا قسمنا البيتزا إلى قطعتين متساويتين، فكل قطعة نصف.','إذا قسمناها إلى أربع قطع متساوية، فكل قطعة ربع.','الرقم تحت الخط يقول كم قطعة كلها، والرقم فوق الخط يقول كم قطعة أخذنا.'],'١/٢ نصف     ١/٤ ربع'),
+ T('القياس بالمتر والسنتيمتر',['نقيس طول الأشياء بالمسطرة أو بشريط القياس.','السنتيمتر وحدة صغيرة، نقيس بها القلم والدفتر.','المتر وحدة أكبر، نقيس بها الباب والغرفة.','في المتر الواحد مئة سنتيمتر.'],'١ متر = ١٠٠ سنتيمتر'),
+ T('الأعداد الكبيرة حتى عشرة آلاف',['العدد من أربعة أرقام فيه آحاد وعشرات ومئات وألوف.','في العدد ألفين وثلاثمئة وخمسة وأربعين: الألوف اثنان، والمئات ثلاثة، والعشرات أربعة، والآحاد خمسة.','نقرأ الألوف أولًا، ثم المئات، ثم الآحاد والعشرات.'],'٢٣٤٥')],
+[T('الضرب في عدد من رقمين',['نضرب في الآحاد أولًا، ثم نضرب في العشرات.','مثال: اثنا عشر في ثلاثة عشر.','اثنا عشر في ثلاثة تساوي ستة وثلاثين.','اثنا عشر في عشرة تساوي مئة وعشرين.','نجمعهما فيكون الجواب مئة وستة وخمسين.'],'١٢ × ١٣ = ١٥٦'),
+ T('القسمة الطويلة',['نقسم خطوة خطوة، ونبدأ من المنزلة الكبيرة.','مثال: أربعة وثمانون تقسيم أربعة.','ثماني عشرات تقسيم أربعة تساوي عشرتين.','وأربعة آحاد تقسيم أربعة تساوي واحدًا.','فيكون الجواب واحدًا وعشرين.'],'٨٤ ÷ ٤ = ٢١'),
+ T('الكسور العشرية',['الكسر العشري فيه فاصلة.','الرقم بعد الفاصلة جزء من عشرة.','خمسة من عشرة نكتبها: صفر فاصلة خمسة، وهي نفس النصف.','نستعمل الكسور العشرية في الأسعار، مثل ثلاثة ريالات ونصف.'],'٠٫٥ = ١/٢'),
+ T('المحيط والمساحة',['المحيط هو طول الحدود حول الشكل.','نجمع أطوال كل الأضلاع لنعرف المحيط.','المساحة هي المكان داخل الشكل.','مساحة المستطيل تساوي الطول في العرض.','غرفة طولها أربعة أمتار وعرضها ثلاثة، مساحتها اثنا عشر مترًا مربعًا.'],'المساحة = الطول × العرض'),
+ T('الزوايا',['الزاوية تتكون من خطين يلتقيان في نقطة.','الزاوية القائمة مثل زاوية الكتاب أو الباب.','الزاوية الحادة أصغر من القائمة.','الزاوية المنفرجة أكبر من القائمة.'],'القائمة = ٩٠ درجة')],
+[T('العوامل والمضاعفات',['عوامل العدد هي الأعداد التي تقسمه بدون باقٍ.','عوامل العدد ستة هي: واحد واثنان وثلاثة وستة.','مضاعفات العدد هي جدول ضربه.','مضاعفات العدد ثلاثة هي: ثلاثة وستة وتسعة واثنا عشر.'],'عوامل ٦: ١، ٢، ٣، ٦'),
+ T('جمع الكسور',['البسط هو الرقم فوق الخط، والمقام هو الرقم تحت الخط.','إذا كان المقامان متساويين، نجمع البسطين فقط.','ربع زائد ربعين يساوي ثلاثة أرباع.','إذا اختلف المقامان، نوحّدهما أولًا ثم نجمع.'],'١/٤ + ٢/٤ = ٣/٤'),
+ T('ضرب الكسور العشرية',['نضرب الأعداد كأنها أعداد عادية بدون فاصلة.','بعدها نعدّ الأرقام التي بعد الفاصلة في السؤال.','ونضع الفاصلة في الجواب بنفس العدد.','مثال: صفر فاصلة اثنين في ثلاثة يساوي صفر فاصلة ستة.'],'٠٫٢ × ٣ = ٠٫٦'),
+ T('الحجم',['الحجم هو مقدار المكان الذي يشغله الشيء.','حجم الصندوق يساوي الطول في العرض في الارتفاع.','صندوق طوله اثنان وعرضه ثلاثة وارتفاعه أربعة، حجمه أربعة وعشرون.','نقيس الحجم بالسنتيمتر المكعب أو المتر المكعب.'],'الحجم = الطول × العرض × الارتفاع'),
+ T('التمثيل بالأعمدة',['التمثيل بالأعمدة رسم يوضح الأعداد.','كل عمود يمثل شيئًا، وطوله يدل على عدده.','العمود الأطول هو الأكثر.','نستعمله لنقارن بسرعة، مثل عدد الطلاب في كل فصل.'],null)],
+[T('النسبة',['النسبة مقارنة بين كميتين.','إذا كان في الصف عشرة أولاد وخمس بنات، فنسبة الأولاد إلى البنات عشرة إلى خمسة.','نبسّطها فتصير اثنين إلى واحد.','يعني: لكل بنت ولدان.'],'١٠ : ٥ = ٢ : ١'),
+ T('النسبة المئوية',['النسبة المئوية تعني: من كل مئة.','خمسون بالمئة تعني النصف.','خمسة وعشرون بالمئة تعني الربع.','إذا كان سعر القميص مئة ريال وعليه خصم عشرين بالمئة، ندفع ثمانين ريالًا.'],'٥٠٪ = ١/٢'),
+ T('الأعداد السالبة',['الأعداد السالبة أصغر من الصفر.','نكتبها مع علامة ناقص قبلها، مثل سالب ثلاثة.','نستعملها في درجات الحرارة الباردة جدًا.','على خط الأعداد تكون الأعداد السالبة قبل الصفر.'],'−٣ < ٠ < ٣'),
+ T('المعادلات البسيطة',['المعادلة فيها عدد مجهول نرمز له بحرف، مثل س.','مثال: س زائد ثلاثة يساوي ثمانية.','نسأل: أي عدد إذا أضفنا له ثلاثة يصير ثمانية؟','الجواب: س تساوي خمسة.'],'س + ٣ = ٨     س = ٥'),
+ T('الاحتمال',['الاحتمال يخبرنا كم فرصة أن يحدث شيء.','إذا رمينا قطعة نقود، فاحتمال ظهور الكتابة واحد من اثنين.','إذا كان في الكيس ثلاث كرات حمراء وكرة زرقاء، فاحتمال سحب الحمراء ثلاثة من أربعة.','كلما زاد الاحتمال زادت الفرصة.'],'٣ من ٤ = ٣/٤')]
+],
+sci:[
+[T('الحواس الخمس',['عندنا خمس حواس نتعرف بها على ما حولنا.','نرى بالعين، ونسمع بالأذن، ونشم بالأنف.','ونتذوق باللسان، ونلمس بالجلد.','يجب أن نحافظ على حواسنا ونعتني بها.'],'العين • الأذن • الأنف • اللسان • الجلد'),
+ T('أجزاء النبات',['للنبات أجزاء، ولكل جزء عمل.','الجذور تحت التربة، وتمتص الماء.','الساق تحمل النبات، وتنقل الماء إلى الأوراق.','الأوراق تصنع الغذاء للنبات بمساعدة ضوء الشمس.','والأزهار تكوّن الثمار والبذور.'],'جذر • ساق • ورقة • زهرة • ثمرة'),
+ T('الحيوانات',['الحيوانات مخلوقات حية تتحرك وتأكل وتتنفس.','بعض الحيوانات تمشي مثل الجمل، وبعضها يطير مثل العصفور، وبعضها يسبح مثل السمكة.','بعض الحيوانات تأكل النبات مثل الأرنب.','وبعضها يأكل اللحم مثل الأسد.'],'جمل • عصفور • سمكة • أسد'),
+ T('الماء',['الماء مهم لكل المخلوقات الحية.','نشرب الماء، ونغسل به، ونسقي به النباتات.','نجد الماء في البحار والآبار والمطر.','يجب ألا نسرف في استعمال الماء.'],null),
+ T('الطقس',['الطقس هو حالة الجو في يومنا.','قد يكون الجو مشمسًا أو غائمًا أو ممطرًا أو مغبرًا.','في الجو الحار نلبس ملابس خفيفة ونشرب ماءً كثيرًا.','في الجو البارد نلبس ملابس ثقيلة.'],'مشمس • غائم • ممطر • مغبر')],
+[T('ماذا يحتاج النبات؟',['يحتاج النبات إلى أشياء ليعيش وينمو.','يحتاج إلى الماء والهواء وضوء الشمس.','ويحتاج إلى تربة فيها غذاء.','إذا لم يحصل النبات على الماء يذبل ويموت.'],'ماء • هواء • ضوء • تربة'),
+ T('دورة حياة الحيوان',['كل حيوان يمر بمراحل في حياته.','الدجاجة تبيض بيضة، ويخرج من البيضة كتكوت صغير.','يكبر الكتكوت ويصير دجاجة.','والفراشة تبدأ بيضة، ثم يرقة، ثم شرنقة، ثم فراشة جميلة.'],'بيضة ← كتكوت ← دجاجة'),
+ T('حالات المادة',['كل شيء حولنا مادة.','للمادة ثلاث حالات: صلبة وسائلة وغازية.','الصلب له شكل ثابت مثل الحجر.','السائل يأخذ شكل الإناء مثل الماء والعصير.','والغاز ينتشر في المكان مثل الهواء.'],'ثلج: صلب • ماء: سائل • بخار: غاز'),
+ T('الصخور والتربة',['الصخور قطع صلبة من الأرض، لها ألوان وأحجام مختلفة.','التربة هي الطبقة التي نزرع فيها.','تتكون التربة من فتات الصخور وبقايا النباتات.','بعض التربة رملية، وبعضها طينية.'],null),
+ T('الشمس والقمر',['الشمس نجم كبير يعطينا الضوء والحرارة.','نرى الشمس في النهار.','القمر يدور حول الأرض، ونراه في الليل.','القمر لا يضيء بنفسه، بل يعكس ضوء الشمس.'],null)],
+[T('السلسلة الغذائية',['السلسلة الغذائية توضح من يأكل من.','تبدأ بالنبات، لأنه يصنع غذاءه بنفسه.','الجرادة تأكل النبات، والعصفور يأكل الجرادة، والصقر يأكل العصفور.','كل مخلوق في السلسلة يحتاج إلى الذي قبله.'],'نبات ← جرادة ← عصفور ← صقر'),
+ T('المغناطيس',['المغناطيس يجذب الأشياء المصنوعة من الحديد.','للمغناطيس قطبان: قطب شمالي وقطب جنوبي.','القطبان المختلفان يتجاذبان.','والقطبان المتشابهان يتنافران.'],null),
+ T('الضوء',['الضوء يساعدنا على الرؤية.','الشمس والمصباح من مصادر الضوء.','الضوء يسير في خطوط مستقيمة.','إذا وقف شيء في طريق الضوء يتكون الظل.'],null),
+ T('الصوت',['الصوت يحدث عندما تهتز الأشياء.','عندما نتكلم تهتز الحبال الصوتية في حلوقنا.','ينتقل الصوت في الهواء حتى يصل إلى آذاننا.','بعض الأصوات عالية، وبعضها منخفضة.'],null),
+ T('الموارد الطبيعية',['الموارد الطبيعية أشياء نأخذها من الطبيعة.','منها الماء والهواء والتربة والنفط.','في السعودية يوجد النفط تحت الأرض.','يجب أن نحافظ على الموارد ولا نبذرها.'],null)],
+[T('كيف يصنع النبات غذاءه',['النبات يصنع غذاءه بنفسه في أوراقه.','يأخذ ضوء الشمس والماء وغاز ثاني أكسيد الكربون.','ويصنع منها سكرًا يتغذى عليه.','ويُخرج غاز الأكسجين الذي نتنفسه نحن.'],null),
+ T('دورة الماء',['الشمس تسخّن ماء البحار فيتبخر ويصعد إلى السماء.','يبرد البخار في الأعلى فيصير غيومًا.','تنزل من الغيوم أمطار على الأرض.','ثم يرجع الماء إلى البحار، وتتكرر الدورة.'],'تبخر ← غيوم ← مطر ← بحر'),
+ T('الكهرباء',['الكهرباء طاقة تشغّل الأجهزة مثل المصباح والثلاجة.','تسير الكهرباء في دائرة كهربائية مغلقة.','الدائرة تحتاج إلى بطارية وأسلاك ومصباح.','الكهرباء خطرة، فلا نلمس المقابس بأيدٍ مبللة.'],null),
+ T('المجموعة الشمسية',['الشمس في وسط المجموعة الشمسية.','تدور حولها ثمانية كواكب.','الأرض هي الكوكب الثالث من الشمس، وهي بيتنا.','أكبر كوكب هو المشتري، وأقرب كوكب إلى الشمس هو عطارد.'],null),
+ T('البيئة والتكيف',['البيئة مكان تعيش فيه مخلوقات حية مع بعضها.','الصحراء بيئة فيها الجمل والضب والنخيل.','البحر بيئة فيها الأسماك والشعاب المرجانية.','كل مخلوق يتكيف مع بيئته، فالجمل يصبر على العطش.'],null)],
+[T('الخلية',['الخلية هي أصغر وحدة في جسم المخلوق الحي.','جسمنا مكوّن من ملايين الخلايا.','لا نرى الخلية بالعين، بل نراها بالمجهر.','في الخلية نواة تتحكم في عملها.'],null),
+ T('الجهاز الهضمي',['الجهاز الهضمي يهضم الطعام ليستفيد منه الجسم.','يبدأ الهضم في الفم بالمضغ.','ثم ينزل الطعام في المريء إلى المعدة.','ثم يذهب إلى الأمعاء، وهناك يمتص الجسم الغذاء.'],'فم ← مريء ← معدة ← أمعاء'),
+ T('الجهاز التنفسي',['نتنفس لنأخذ الأكسجين.','يدخل الهواء من الأنف إلى القصبة الهوائية، ثم إلى الرئتين.','في الرئتين يدخل الأكسجين إلى الدم.','ونُخرج غاز ثاني أكسيد الكربون مع الزفير.'],'أنف ← قصبة هوائية ← رئتان'),
+ T('القوة والحركة',['القوة دفع أو سحب.','عندما نركل الكرة ندفعها فتتحرك.','عندما نفتح الدرج نسحبه.','الجاذبية قوة تسحب الأشياء نحو الأرض، لذلك يسقط القلم إذا تركناه.'],null),
+ T('الزلازل والبراكين',['الأرض من الداخل حارة جدًا.','الزلزال اهتزاز سريع لسطح الأرض.','البركان فتحة في الأرض تخرج منها صخور ذائبة حارة.','في الزلزال نبتعد عن النوافذ ونحتمي تحت طاولة قوية.'],null)],
+[T('القلب والدم',['القلب عضلة تضخ الدم إلى كل الجسم.','يسير الدم في أنابيب اسمها الأوعية الدموية.','الدم يحمل الأكسجين والغذاء إلى الخلايا.','الرياضة والأكل الصحي يحافظان على القلب.'],null),
+ T('تصنيف المخلوقات الحية',['نقسم المخلوقات الحية إلى مجموعات حسب صفاتها.','الحيوانات الفقارية لها عمود فقري، مثل القطة والسمكة.','الحيوانات اللافقارية ليس لها عمود فقري، مثل الدودة والحشرات.','والنباتات منها زهرية ومنها غير زهرية.'],null),
+ T('المخاليط والمحاليل',['المخلوط شيئان أو أكثر نخلطهما ويبقى كل واحد كما هو، مثل الرز مع العدس.','نستطيع فصل المخلوط باليد أو بالمصفاة.','المحلول مخلوط يذوب فيه شيء في شيء، مثل السكر في الماء.','نفصل الملح عن الماء بالتبخير.'],null),
+ T('الحرارة',['الحرارة طاقة تنتقل من الشيء الحار إلى الشيء البارد.','نقيس درجة الحرارة بمقياس اسمه الترمومتر.','المعادن تنقل الحرارة بسرعة، لذلك يسخن القدر.','الخشب والبلاستيك لا ينقلان الحرارة بسرعة، لذلك نصنع منهما مقابض القدور.'],null),
+ T('الأرض والقمر',['الأرض تدور حول نفسها مرة كل يوم، فيحدث الليل والنهار.','وتدور حول الشمس مرة كل سنة، فتحدث الفصول.','كسوف الشمس يحدث عندما يمر القمر بين الشمس والأرض.','خسوف القمر يحدث عندما تكون الأرض بين الشمس والقمر.'],null)]
+],
+lang:[
+[T('الحركات',['في اللغة العربية ثلاث حركات قصيرة.','الفتحة خط صغير فوق الحرف، مثل: بَ.','الضمة واو صغيرة فوق الحرف، مثل: بُ.','الكسرة خط صغير تحت الحرف، مثل: بِ.'],'بَ   بُ   بِ'),
+ T('المدود',['المد يجعل صوت الحرف أطول.','المد بالألف مثل: با.','المد بالواو مثل: بو.','المد بالياء مثل: بي.'],'با   بو   بي'),
+ T('السكون',['السكون دائرة صغيرة فوق الحرف.','الحرف الساكن لا نحركه.','اللام في كلمة كَلْب ساكنة.','والياء في كلمة بَيْت ساكنة.'],'كَلْب   بَيْت'),
+ T('التنوين',['التنوين صوت نون في آخر الكلمة، لكننا لا نكتبه نونًا.','تنوين الضم مثل: كتابٌ.','تنوين الفتح مثل: كتابًا.','تنوين الكسر مثل: كتابٍ.'],'كتابٌ   كتابًا   كتابٍ'),
+ T('الشدة',['الشدة علامة صغيرة فوق الحرف.','الحرف المشدد ننطقه مرتين: الأولى ساكنة والثانية متحركة.','مثل كلمة: قطّة.','وكلمة: مدرّسة.'],'قِطَّة   مُدَرِّسَة')],
+[T('اللام الشمسية والقمرية',['اللام القمرية ننطقها ولا تختفي، مثل: القمر.','اللام الشمسية نكتبها لكن لا ننطقها، ويأتي بعدها حرف مشدد، مثل: الشمس.','من كلمات اللام القمرية: الباب، الكتاب.','ومن كلمات اللام الشمسية: النور، السيارة.'],'القمر   الشّمس'),
+ T('التاء المربوطة والمفتوحة',['التاء المربوطة تكتب مثل هاء فوقها نقطتان، مثل: شجرة.','إذا وقفنا عليها ننطقها هاء.','التاء المفتوحة تكتب ممدودة، مثل: بيت وبنت.','وننطقها تاء دائمًا.'],'شجرة   بنت'),
+ T('المذكر والمؤنث',['المذكر للولد والرجل، مثل: معلم.','المؤنث للبنت والمرأة، مثل: معلمة.','في كلمات كثيرة نضيف تاء مربوطة للمذكر فيصير مؤنثًا.','مثال: طالب وطالبة.'],'معلم ← معلمة'),
+ T('المفرد والمثنى والجمع',['المفرد يدل على واحد، مثل: قلم.','المثنى يدل على اثنين، مثل: قلمان.','الجمع يدل على أكثر من اثنين، مثل: أقلام.','ونقول: كتاب، كتابان، كتب.'],'قلم   قلمان   أقلام'),
+ T('أسماء الإشارة',['نستعمل اسم الإشارة لنشير إلى شيء.','للمذكر القريب نقول: هذا، مثل: هذا بيت.','للمؤنث القريب نقول: هذه، مثل: هذه سيارة.','وللبعيد نقول: ذلك وتلك.'],'هذا   هذه   ذلك   تلك')],
+[T('الجملة الاسمية والفعلية',['الجملة الاسمية تبدأ باسم، مثل: الجو جميل.','الجملة الفعلية تبدأ بفعل، مثل: ذهب أحمد إلى المدرسة.','انظر إلى أول كلمة لتعرف نوع الجملة.'],null),
+ T('الماضي والمضارع والأمر',['الفعل الماضي حدث وانتهى، مثل: كتب.','الفعل المضارع يحدث الآن، مثل: يكتب.','فعل الأمر نطلب به شيئًا، مثل: اكتب.'],'كتب   يكتب   اكتب'),
+ T('الضمائر',['الضمير كلمة نضعها مكان الاسم.','أنا للمتكلم، وأنت للمخاطب.','هو للغائب، وهي للغائبة.','نحن لجماعة المتكلمين.'],'أنا   أنت   هو   هي   نحن'),
+ T('الأضداد',['الضد كلمة معناها عكس الكلمة الأخرى.','كبير ضد صغير.','طويل ضد قصير.','ليل ضد نهار، وحار ضد بارد.'],'كبير ≠ صغير'),
+ T('علامات الترقيم',['النقطة نضعها في آخر الجملة.','الفاصلة نضعها بين الجمل القصيرة.','علامة الاستفهام نضعها بعد السؤال، مثل: أين بيتك؟','علامة التعجب نضعها بعد التعجب، مثل: ما أجمل السماء!'],'.   ،   ؟   !')],
+[T('المبتدأ والخبر',['الجملة الاسمية لها ركنان: المبتدأ والخبر.','المبتدأ هو الاسم الذي نبدأ به.','الخبر يكمل المعنى ويخبرنا عن المبتدأ.','في جملة: البيت كبير، البيت مبتدأ، وكبير خبر.'],'البيتُ كبيرٌ'),
+ T('الفعل والفاعل',['الفاعل هو من قام بالفعل.','في جملة: لعب الولد، الفعل لعب، والفاعل الولد.','الفاعل يكون مرفوعًا، وعلامته الضمة في الغالب.'],'لعبَ الولدُ'),
+ T('حروف الجر',['حروف الجر تأتي قبل الاسم.','منها: من، إلى، عن، على، في.','الاسم بعد حرف الجر يكون مجرورًا، وعلامته الكسرة.','مثال: ذهبت إلى السوقِ.'],'من   إلى   عن   على   في'),
+ T('الصفة',['الصفة كلمة تصف الاسم الذي قبلها.','في جملة: هذا ولد مؤدب، كلمة مؤدب صفة.','الصفة تتبع الاسم في التذكير والتأنيث.','فنقول: هذه بنت مؤدبة.'],'ولدٌ مؤدبٌ   بنتٌ مؤدبةٌ'),
+ T('الهمزة المتوسطة',['الهمزة المتوسطة تأتي في وسط الكلمة.','تكتب على ألف مع الفتحة، مثل: سأل.','وتكتب على واو مع الضمة، مثل: مؤمن.','وتكتب على نبرة مع الكسرة، مثل: سُئِل.'],'سأل   مؤمن   سُئِل')],
+[T('كان وأخواتها',['كان تدخل على الجملة الاسمية.','ترفع الاسم الأول، ونسميه اسم كان.','وتنصب الثاني، ونسميه خبر كان.','مثال: كان الجوُّ جميلًا.','ومن أخواتها: أصبح وصار وليس.'],'كانَ الجوُّ جميلًا'),
+ T('إن وأخواتها',['إنّ تدخل على الجملة الاسمية أيضًا.','تنصب الاسم الأول، وترفع الثاني.','مثال: إنّ العلمَ نورٌ.','ومن أخواتها: أنّ ولكنّ وكأنّ وليت ولعلّ.'],'إنَّ العلمَ نورٌ'),
+ T('المفعول به',['المفعول به هو الذي وقع عليه الفعل.','في جملة: قرأ الطالب الكتاب، كلمة الكتاب مفعول به.','المفعول به يكون منصوبًا، وعلامته الفتحة في الغالب.'],'قرأَ الطالبُ الكتابَ'),
+ T('الألف اللينة',['الألف اللينة تأتي في آخر الكلمة.','تكتب أحيانًا ألفًا قائمة، مثل: دعا.','وتكتب أحيانًا على شكل ياء بدون نقاط، مثل: مشى.'],'دعا   مشى'),
+ T('الأسماء الخمسة',['الأسماء الخمسة هي: أب، أخ، حم، فو، ذو.','ترفع بالواو، مثل: جاء أبوك.','وتنصب بالألف، مثل: رأيت أباك.','وتجر بالياء، مثل: سلّمت على أبيك.'],'أبوك   أباك   أبيك')],
+[T('الفعل الصحيح والمعتل',['حروف العلة هي: الألف والواو والياء.','الفعل الصحيح ليس فيه حرف علة، مثل: كتب.','الفعل المعتل فيه حرف علة، مثل: وعد، وقال، ورمى.'],'كتب   وعد   قال   رمى'),
+ T('الهمزة المتطرفة',['الهمزة المتطرفة تأتي في آخر الكلمة.','تكتب حسب حركة الحرف الذي قبلها.','إذا كان قبلها فتح تكتب على ألف، مثل: قرأ.','إذا كان قبلها ضم تكتب على واو، مثل: تباطؤ.','إذا كان قبلها كسر تكتب على ياء، مثل: شاطئ.','وإذا كان قبلها سكون تكتب على السطر، مثل: دفء.'],'قرأ   تباطؤ   شاطئ   دفء'),
+ T('الحال',['الحال كلمة تبين كيف كان الشخص وقت الفعل.','مثال: جاء الطالب مبتسمًا.','كلمة مبتسمًا حال، وتكون منصوبة.'],'جاءَ الطالبُ مبتسمًا'),
+ T('أسلوب الاستفهام',['نستعمل أدوات الاستفهام لنسأل.','من للسؤال عن الشخص، مثل: من أنت؟','ما للسؤال عن الشيء، مثل: ما هذا؟','أين للمكان، ومتى للزمان، وكيف للحال، وكم للعدد.'],'من   ما   أين   متى   كيف   كم'),
+ T('أسلوب النداء',['نستعمل النداء لننادي شخصًا.','أشهر أداة للنداء هي: يا.','مثال: يا محمد، تعال.','والاسم الذي بعد يا نسميه المنادى.'],'يا محمدُ')]
+]};
+
+const LETTERS=[['أ','ألف','أسد','أَ'],['ب','باء','بطة','بَ'],['ت','تاء','تفاحة','تَ'],['ث','ثاء','ثعلب','ثَ'],['ج','جيم','جمل','جَ'],['ح','حاء','حصان','حَ'],['خ','خاء','خروف','خَ'],['د','دال','دب','دَ'],['ذ','ذال','ذرة','ذَ'],['ر','راء','رمان','رَ'],['ز','زاي','زرافة','زَ'],['س','سين','سمكة','سَ'],['ش','شين','شمس','شَ'],['ص','صاد','صقر','صَ'],['ض','ضاد','ضفدع','ضَ'],['ط','طاء','طائرة','طَ'],['ظ','ظاء','ظرف','ظَ'],['ع','عين','عنب','عَ'],['غ','غين','غزال','غَ'],['ف','فاء','فيل','فَ'],['ق','قاف','قمر','قَ'],['ك','كاف','كتاب','كَ'],['ل','لام','ليمون','لَ'],['م','ميم','موز','مَ'],['ن','نون','نخلة','نَ'],['هـ','هاء','هدية','هَ'],['و','واو','وردة','وَ'],['ي','ياء','يد','يَ']];
+
+const SUB={lang:{n:'لغتي',c:'var(--lang)',d:'الحروف ومواضيع لغتي'},sci:{n:'علوم',c:'var(--sci)',d:'نشرح الموضوع ونسمعه'},math:{n:'رياضيات',c:'var(--math)',d:'ناتج الجمع ومواضيع الكتاب'}};
+const ART={
+lang:'<svg viewBox="0 0 64 64"><path d="M6 14c9-3 18-2 26 4 8-6 17-7 26-4v36c-9-3-18-2-26 4-8-6-17-7-26-4z" fill="#fff"/><path d="M32 18v36" stroke="#ff7043" stroke-width="3"/><text x="19" y="41" font-size="18" text-anchor="middle" fill="#ff7043" font-weight="800">أ</text><text x="45" y="41" font-size="18" text-anchor="middle" fill="#ff7043" font-weight="800">ب</text></svg>',
+sci:'<svg viewBox="0 0 64 64"><path d="M24 6h16M27 6v18L10 52a6 6 0 0 0 5 9h34a6 6 0 0 0 5-9L37 24V6" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M17 44h30l5 9a3 3 0 0 1-3 4H15a3 3 0 0 1-3-4z" fill="#ffc531"/><circle cx="28" cy="36" r="3" fill="#1e9fd6"/><circle cx="36" cy="30" r="2" fill="#1e9fd6"/></svg>',
+math:'<svg viewBox="0 0 64 64"><rect x="6" y="6" width="52" height="52" rx="12" fill="#fff"/><path d="M20 20v16M12 28h16" stroke="#7c4dff" stroke-width="5" stroke-linecap="round"/><path d="M36 24h16M36 32h16" stroke="#ffc531" stroke-width="5" stroke-linecap="round"/><path d="M14 46h14M36 46h16" stroke="#7c4dff" stroke-width="5" stroke-linecap="round"/></svg>'};
+const IC={
+back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
+home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
+spk:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 4V5L7 9z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+stop:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>',
+mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+voice:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg>'};
+
+/* ===== الصوت ===== */
+const MALE=/maged|majed|tarik|tariq|hamed|naayf|naif|fahed|fahad|shakir|hamdan|zayd|omar|ahmed|khalid|male|رجل/i;
+const FEMALE=/laila|layla|mariam|maryam|zariyah|salma|hoda|amina|amira|female|fatima|sana|reem|noura/i;
+const sys=('speechSynthesis' in window)?window.speechSynthesis:null;
+let aud=null,sysVoices=[],tts=null,sample=null,sel=null,cur=null,lineCb=null,spkGen=0;
+try{sel=JSON.parse(localStorage.getItem('bv')||'null')}catch(e){}
+function loadVoices(){if(!sys)return;try{sysVoices=sys.getVoices().filter(v=>/^ar/i.test(v.lang))}catch(e){sysVoices=[]}if(V.v==='topic'||V.v==='practice'||V.v==='letters')updInfo()}
+if(sys){loadVoices();sys.addEventListener?.('voiceschanged',loadVoices);setTimeout(loadVoices,800);setTimeout(loadVoices,2500)}
+function bestSys(){if(!sysVoices.length)return null;const m=sysVoices.filter(v=>MALE.test(v.name)&&!FEMALE.test(v.name));const sa=a=>a.find(v=>/SA/i.test(v.lang))||a[0];if(m.length)return{v:sa(m),male:true};const nf=sysVoices.filter(v=>!FEMALE.test(v.name));return{v:sa(nf.length?nf:sysVoices),male:false}}
+function engine(){
+ if(sel?.k==='sys'){const v=sysVoices.find(x=>x.name===sel.n);if(v)return{k:'sys',v,male:MALE.test(v.name)&&!FEMALE.test(v.name),label:v.name}}
+ if(sel?.k==='cl'&&tts&&CLV.includes(sel.n))return{k:'cl',voice:sel.n,label:VN[CLV.indexOf(sel.n)]};
+ if(tts)return{k:'cl',voice:CLV[0],label:VN[0]};
+ const b=bestSys();if(b)return{k:'sys',v:b.v,male:b.male,label:b.v.name};
+ return null}
+const CLV=['rounded','buttery','glassy','airy'];const VN=['الصوت الطبيعي ١','الصوت الطبيعي ٢','الصوت الطبيعي ٣','الصوت الطبيعي ٤'];const VD=['هادئ','دافئ','واضح','خفيف'];
+function stopAll(){spkGen++;if(aud){try{aud.pause()}catch(e){}aud=null}try{sys&&sys.cancel()}catch(e){}try{tts&&tts.stop()}catch(e){}cur=null;setTalk(false);mark(-1)}
+function say(lines,cb){
+ stopAll();const gen=spkGen;const e=engine();
+ if(!e){setInfo('ما لقيت صوت عربي في هذا الجهاز. جرّب زر الصوت فوق.');return}
+ lineCb=cb||null;setTalk(true);
+ const done=()=>{if(gen===spkGen){setTalk(false);mark(-1)}};
+ if(e.k==='sys'){
+  try{sys.cancel()}catch(x){}
+  lines.forEach((t,i)=>{const u=new SpeechSynthesisUtterance(t);u.voice=e.v;u.lang=e.v.lang||'ar-SA';u.rate=.85;u.pitch=e.male?1:.8;u.volume=1;
+   u.onstart=()=>{if(gen===spkGen)mark(i)};
+   if(i===lines.length-1){u.onend=done;u.onerror=done}
+   sys.speak(u)});
+  return}
+ tts.speak(lines.map((t,i)=>{const o={text:t,language:'ar',id:String(i),rate:.92};if(e.voice)o.voice=e.voice;return o})).then(done,err=>{done();if(gen===spkGen&&err&&err.code&&err.code!=='viewer_stopped'){setInfo(err.code==='not_granted'?'صوت Claude مقفل. اختر صوتًا آخر.':'ما اشتغل الصوت الحين، جرّب مرة ثانية.')}})}
+function mark(i){if(lineCb)lineCb(i)}
+function setTalk(on){document.querySelectorAll('.talk').forEach(b=>{b.classList.toggle('on',on);b.innerHTML=on?IC.stop+'<span>وقّف</span>':IC.spk+'<span>'+esc(b.dataset.l||'تكلّم')+'</span>'})}
+function setInfo(t){const el=document.querySelector('.vinfo');if(el)el.textContent=t}
+function updInfo(){const e=engine();setInfo(e?'الصوت: '+e.label:(sys?'يجهز الصوت...':'جهازك ما يدعم القراءة بصوت'))}
+
+/* ===== الحالة والتنقل ===== */
+const go=n=>{stopAll();stack.push(V);V=n;draw(true)};
+const back=()=>{stopAll();V=stack.pop()||{v:'home'};draw(true)};
+const homeBtn=()=>{stopAll();stack=[];V={v:'home'};draw(true)};
+function newQ(hard){const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));return hard?{a:r(10000,99999),b:r(10000,99999),hard:1,shown:0}:{a:r(1,9),b:r(1,9),hard:0,shown:0}}
+
+function head(title){return `<div class="top"><button class="ib" data-a="back" aria-label="رجوع">${IC.back}رجوع</button><h2>${esc(title)}</h2><button class="ib" data-a="home" aria-label="الرئيسية">${IC.home}</button><button class="ib" data-a="voice" aria-label="اختيار الصوت">${IC.voice}</button></div>`}
+function view(){
+ const s=V.s,S=s&&SUB[s];
+ document.documentElement.style.setProperty('--c',S?S.c:'var(--sun)');
+ switch(V.v){
+ case 'home':return `<div class="hero"><h1>مدرسة البيت</h1><p>نتعلم مع بعض. اختر المادة:</p></div><main><div class="subs">${['lang','sci','math'].map(k=>`<button class="sub ${k}" data-a="sub" data-k="${k}"><div class="art">${ART[k]}</div><div><b>${SUB[k].n}</b><span>${SUB[k].d}</span></div></button>`).join('')}</div><p class="note">الشرح مبسّط ومكتوب لهذا التطبيق، ويمشي مع مواضيع المنهج بشكل عام.</p><p class="note"><button class="sbtn" data-a="voice" style="border-color:var(--sun);font-size:20px;min-height:60px;padding:8px 24px">اختار الصوت اللي يعجبك</button></p></main>`;
+ case 'menu':{const o=s==='math'?[['practice','ناتج','سؤال جمع، والناتج مخفي حتى تضغط'],['grades','موضوع من الكتاب','مواضيع الرياضيات من الصف الأول إلى السادس']]:[['grades','موضوع لغتي','مواضيع لغتي من الصف الأول إلى السادس'],['letters','الحروف الهجائية','كل الحروف العربية مع كلمة لكل حرف']];
+  return head(S.n)+`<main><p class="ask">${s==='math'?'تبي ناتج أو موضوع من الكتاب؟':'تبي موضوع لغتي أو الحروف الهجائية؟'}</p><div class="opts">${o.map(([a,b,d])=>`<button class="opt" data-a="${a}"><b>${b}</b><span>${d}</span></button>`).join('')}</div></main>`}
+ case 'grades':return head(S.n)+`<main><p class="ask">كم الصف؟</p><div class="grades">${GN.map((g,i)=>`<button class="gr" data-a="grade" data-i="${i}"><span class="n">${ar(i+1)}</span><span>الصف ${g}</span></button>`).join('')}</div></main>`;
+ case 'topics':{const L=DATA[s][V.g];return head(S.n+' • الصف '+GN[V.g])+`<main><p class="ask">اختر الموضوع</p><div class="tps">${L.map((t,i)=>`<button class="tp" data-a="topic" data-i="${i}"><i>${ar(i+1)}</i><b>${esc(t.t)}</b></button>`).join('')}</div></main>`}
+ case 'topic':{const L=DATA[s][V.g],t=L[V.i];return head(S.n+' • الصف '+GN[V.g])+`<main class="lesson"><span class="tag">الموضوع ${ar(V.i+1)} من ${ar(L.length)}</span><h1>${esc(t.t)}</h1><div class="txt">${t.x.map((x,i)=>`<span data-s="${i}">${esc(x)}</span> `).join('')}</div>${t.e?`<div class="ex"><small>مثال</small>${esc(t.e)}</div>`:''}<button class="talk" data-a="talk" data-l="تكلّم">${IC.spk}<span>تكلّم</span></button><p class="vinfo"></p><div id="rec"></div><div id="ai"></div><div class="row"><button class="sbtn" data-a="prev" ${V.i?'':'disabled'}>الموضوع السابق</button><button class="sbtn" data-a="next" ${V.i<L.length-1?'':'disabled'}>الموضوع التالي</button></div></main>`}
+ case 'practice':{const q=V.q;return head('ناتج')+`<main><span class="lvl" style="color:${q.hard?'#e53935':'var(--sci)'}">${q.hard?'سؤال صعب مرة مرة مرة':'سؤال سهل'}</span><div class="eq" aria-live="polite"><span>${ar(q.a)}</span><span>+</span><span>${ar(q.b)}</span><span>=</span><span class="q ${q.shown?'shown':''}">${q.shown?ar(q.a+q.b):'؟'}</span></div><p class="lat">${q.a} + ${q.b} = ${q.shown?q.a+q.b:'?'}</p><button class="show" data-a="reveal">${q.shown?'هذا هو الناتج':'اكتب الناتج'}</button><button class="talk" data-a="qtalk" data-l="تكلّم">${IC.spk}<span>تكلّم</span></button><p class="vinfo"></p><div class="new"><button class="easy" data-a="easy">طلّع لي سؤال ثاني سهل</button><button class="hard" data-a="hard">طلّع لي سؤال ثاني صعب مرة مرة مرة</button></div></main>`}
+ case 'letters':{const k=V.l,l=k==null?null:LETTERS[k];return head('الحروف الهجائية')+`<main>${l?`<div class="lcard"><div class="gl">${l[0]}</div><div><b>حرف ${l[1]}</b><span class="w">${l[2]}</span><div class="hk">${['َ','ُ','ِ'].map(h=>`<button data-a="hk" data-h="${h}" aria-label="${l[0]==='هـ'?'ه':l[0]}${h}">${(l[0]==='هـ'?'ه':l[0].replace('أ','ا'))}${h}</button>`).join('')}<button data-a="lsay" aria-label="اسمع">${'<span style="display:inline-block;width:28px">'+IC.spk+'</span>'}</button></div></div></div><p class="vinfo"></p><div id="rec"></div>`:`<p class="ask">اضغط على أي حرف وتسمعه</p><p class="vinfo"></p>`}<div class="letters">${LETTERS.map((x,i)=>`<button class="lt ${i===k?'sel':''}" data-a="letter" data-i="${i}" aria-label="حرف ${x[1]}">${x[0]}</button>`).join('')}</div></main>`}
+ }}
+function draw(top){document.getElementById('app').innerHTML=view();if(top)window.scrollTo(0,0);if(V.v==='topic'||V.v==='practice'||V.v==='letters')updInfo();if(V.v==='topic')aiBox();recBox();snap()}
+function topicLines(){const t=DATA[V.s][V.g][V.i];return[t.t+'.',...t.x]}
+function hl(i){document.querySelectorAll('.txt span').forEach(s=>s.classList.toggle('on',+s.dataset.s===i-1))}
+function lsay(k,noRec){if(!noRec&&playRec('l:'+k))return;const l=LETTERS[k];say(['حرف '+l[1]+'.',l[3]+'.','مثل: '+l[2]+'.'])}
+
+/* ===== شرح إضافي بالذكاء الاصطناعي ===== */
+let aiCtl=null;
+function aiBox(){const el=document.getElementById('ai');if(!el||!sample)return;el.innerHTML=`<div class="ai"><h3>شرح أكثر</h3><p id="aitx">تبي شرح ثاني بكلام أسهل مع أمثلة؟</p><button class="sbtn" data-a="ai">اشرح لي أكثر</button></div>`}
+async function runAI(){const t=DATA[V.s][V.g][V.i],key=V.s+V.g+V.i;const p=document.getElementById('aitx'),b=document.querySelector('[data-a=ai]');if(!p)return;
+ aiCtl?.abort();aiCtl=new AbortController();b.disabled=true;p.textContent='لحظة، أجهّز الشرح...';
+ const prompt=`أنت معلم لطيف. اشرح موضوع "${t.t}" من مادة ${SUB[V.s].n} للصف ${GN[V.g]} الابتدائي في السعودية.
+الشرح موجه لشخص بالغ يتعلم العربية، فاستعمل عربية فصحى سهلة جدًا وجملًا قصيرة.
+اكتب من ٤ إلى ٧ جمل فقط، مع مثال أو مثالين من الحياة اليومية في البيت.
+لا تستعمل أي تنسيق أو رموز أو قوائم أو نجوم أو إيموجي. نص عادي فقط، كل جملة تنتهي بنقطة.
+هذا الشرح الموجود عندنا للاستئناس: ${t.x.join(' ')}`;
+ try{const r=await sample(prompt,{signal:aiCtl.signal,onText:({text})=>{if(key===V.s+V.g+V.i&&p.isConnected)p.textContent=text}});if(!p.isConnected)return;p.textContent=r.text.replace(/[*#_`]/g,'').trim();b.textContent='اسمع الشرح';b.dataset.a='aisay';b.disabled=false}
+ catch(e){if(!p.isConnected)return;b.disabled=false;if(e?.code==='not_granted'){document.getElementById('ai').innerHTML=''}else if(e?.name!=='AbortError')p.textContent='ما قدرت أجهّز الشرح الحين. جرّب بعد شوي.'}}
+
+/* ===== اختيار الصوت ===== */
+const SAMPLE=['السلام عليكم.','اليوم بنتعلم الجمع.','واحد زائد واحد يساوي اثنين.'];
+function sheet(){const sh=document.getElementById('sheet');const e=engine();
+ const cv=tts?CLV.map((n,i)=>{const on=e&&e.k==='cl'&&e.voice===n;return `<button class="${on?'sel':''}" data-a="pick" data-k="cl" data-n="${n}"><span>${VN[i]}${on?' ✓':''}<br><small>${VD[i]}</small></span><small class="pl">${IC.spk}اسمع</small></button>`}).join(''):'';
+ const sv=sysVoices.map(v=>{const on=e&&e.k==='sys'&&e.v.name===v.name;return `<button class="${on?'sel':''}" data-a="pick" data-k="sys" data-n="${esc(v.name)}"><span>${esc(v.name)}${MALE.test(v.name)&&!FEMALE.test(v.name)?' • رجل':''}${/enhanced|premium|محسّن|ممتاز/i.test(v.name)?' • محسّن':''}${on?' ✓':''}</span><small class="pl">${IC.spk}اسمع</small></button>`}).join('');
+ sh.innerHTML=`<div class="sheet" data-a="shut"><div role="dialog" aria-label="اختيار الصوت"><h3>اختار الصوت</h3><p style="margin:0;color:var(--soft);font-size:15px">اضغط على أي صوت تسمعه، ويصير هو صوت زر تكلّم.</p>
+ 
+ <h3 style="font-size:19px;margin-top:14px">أصوات الجوال</h3>${sv?`<div class="vl">${sv}</div>`:'<p style="color:var(--soft)">ما فيه أصوات عربية في هذا الجوال.</p>'}
+ <details style="margin:6px 0 10px"><summary style="cursor:pointer;font-weight:700;text-decoration:underline">تبي أصوات جوال أحلى؟</summary><p style="font-size:15px;color:var(--soft);margin:6px 0 0">في الآيفون: الإعدادات، تسهيلات الاستخدام، المحتوى المنطوق، الأصوات، العربية. نزّل صوت مكتوب جنبه محسّن، وبعدها سكّر الصفحة وافتحها مرة ثانية.</p></details>
+ <button class="close" data-a="shut">تمام</button></div></div>`}
+
+/* ===== التسجيل بصوتي (يُحفظ في هذا الجهاز فقط) ===== */
+const recURL={};const mkURL=b=>Array.isArray(b)?b.map(x=>URL.createObjectURL(x)):URL.createObjectURL(b);function rmURL(k){const u=recURL[k];if(!u)return;[].concat(u).forEach(x=>URL.revokeObjectURL(x));delete recURL[k]}
+let dbp=null;const mem={};
+function recKey(){return V.v==='letters'?(V.l==null?null:'l:'+V.l):V.v==='topic'?`t:${V.s}:${V.g}:${V.i}`:null}
+function idb(){if(dbp)return dbp;dbp=new Promise((res,rej)=>{try{const r=indexedDB.open('bayt-rec',1);r.onupgradeneeded=()=>r.result.createObjectStore('r');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});dbp.catch(()=>{});return dbp}
+async function recGet(k){if(k in mem)return mem[k];try{const d=await idb();const v=await new Promise((res,rej)=>{const q=d.transaction('r').objectStore('r').get(k);q.onsuccess=()=>res(q.result||null);q.onerror=()=>rej(q.error)});mem[k]=v;return v}catch(e){return null}}
+async function recPut(k,b){mem[k]=b;try{const d=await idb();await new Promise((res,rej)=>{const t=d.transaction('r','readwrite');t.objectStore('r').put(b,k);t.oncomplete=res;t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)});return true}catch(e){return false}}
+async function recDel(k){if(!k)return;stopAll();mem[k]=null;rmURL(k);try{const d=await idb();d.transaction('r','readwrite').objectStore('r').delete(k)}catch(e){}recBox()}
+function playRec(k){const u=k&&recURL[k];if(!u)return false;stopAll();const gen=spkGen;const list=[].concat(u);let n=0;const a=new Audio();aud=a;setTalk(true);setInfo('الصوت: تسجيلك');const done=()=>{if(gen===spkGen){aud=null;setTalk(false)}};
+ const next=()=>{if(gen!==spkGen)return;if(n>=list.length){done();return}a.src=list[n++];const p=a.play();if(p&&p.catch)p.catch(done)};
+ a.onended=next;a.onerror=()=>{done();setInfo('ما اشتغل تسجيلك، جرّب تسجّل مرة ثانية.')};next();return true}
+function wav(f,sr){const n=f.length,b=new ArrayBuffer(44+n*2),v=new DataView(b);const w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);for(let i=0;i<n;i++){const x=Math.max(-1,Math.min(1,f[i]));v.setInt16(44+i*2,x<0?x*32768:x*32767,true)}return new Blob([b],{type:'audio/wav'})}
+async function pcm(file){
+ const work=(async()=>{const AC=window.AudioContext||window.webkitAudioContext,OC=window.OfflineAudioContext;if(!AC||!OC)return null;
+  const ab=await file.arrayBuffer();const ac=new AC();let buf;try{buf=await new Promise((res,rej)=>{const p=ac.decodeAudioData(ab,res,rej);if(p&&p.catch)p.catch(rej)})}finally{try{ac.close()}catch(e){}}
+  if(!buf||!buf.duration||buf.duration>900)return null;const sr=22050,len=Math.ceil(buf.duration*sr);const off=new OC(1,len,sr);const src=off.createBufferSource();src.buffer=buf;src.connect(off.destination);src.start(0);const r=await off.startRendering();return r.getChannelData(0)})();
+ const t=new Promise(r=>setTimeout(()=>r(null),25000));
+ try{return await Promise.race([work,t])}catch(e){return null}}
+async function shrink(file){const f=await pcm(file);return f?wav(f,22050):file}
+async function joinSegs(files){const parts=[];for(const f of files){const x=await pcm(f);if(!x)return files;parts.push(x)}
+ const gap=Math.round(22050*.35),tot=parts.reduce((a,x)=>a+x.length+gap,0),out=new Float32Array(tot);let o=0;for(const x of parts){out.set(x,o);o+=x.length+gap}return wav(out,22050)}
+const RIN=(cls,lab,cap,seg)=>`<label class="${cls}">${lab}<input class="fi" type="file" data-rec ${seg?'data-seg':''} accept="${cap?'video/*':'audio/*,video/*'}" ${cap?'capture="user"':''}></label>`;
+async function recBox(msg){const el=document.getElementById('rec'),k=recKey();if(!el||!k)return;
+ if(msg){el.innerHTML=`<div class="recb"><p class="ok">${esc(msg)}</p></div>`;return}
+ const b=await recGet(k);if(recKey()!==k||!el.isConnected)return;
+ if(b&&!recURL[k])recURL[k]=mkURL(b);
+ const what=V.v==='letters'?'الحرف':'الشرح';
+ el.innerHTML=b?`<div class="recb"><p class="ok">زر تكلّم يشغّل تسجيلك أنت</p><div class="row"><button class="sbtn" data-a="prompt">أعد التسجيل</button><button class="sbtn" data-a="recdel">احذف تسجيلي</button></div><button class="rlink" data-a="rectts">اسمع صوت الجوال بدل تسجيلي</button></div>`
+ :`<div class="recb"><button class="rbtn" data-a="prompt">${IC.mic}<span>سجّل بصوتي</span></button><p>يطلع لك ${what} مكتوب كبير، تقراه وأنت تسجّل. بعدها زر تكلّم يشغّل صوتك أنت.</p></div>`}
+function promptLines(){if(V.v==='letters'){const l=LETTERS[V.l];return['حرف '+l[1]+'.',l[3]+'.','مثل: '+l[2]+'.']}return topicLines()}
+let micBad=!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder),mr=null,mrStream=null,mrT=0,mrTick=null;
+function stopMic(save){clearInterval(mrTick);const m=mr;mr=null;if(m){m._save=save;try{m.stop()}catch(e){}}else if(mrStream){mrStream.getTracks().forEach(t=>t.stop());mrStream=null}}
+let ps=null;
+function prompter(note){if(!micBad){micPrompter(note);return}stopAll();const sh=document.getElementById('sheet');const L=promptLines(),k=recKey();if(!ps||ps.k!==k)ps={k,i:0,segs:[]};
+ if(ps.busy){sh.innerHTML=`<div class="pr"><div class="pt"><h3>لحظة، أحفظ تسجيلك...</h3></div></div>`;return}
+ const i=ps.i,n=L.length;
+ sh.innerHTML=`<div class="pr" role="dialog" aria-label="سجّل بصوتي"><div class="pt"><h3>الجملة ${ar(i+1)} من ${ar(n)}: احفظها، وبعدها اضغط الزر الأحمر وقلها</h3><div class="big"><p>${esc(L[i])}</p></div>${i+1<n?`<p class="tip" style="text-align:start">الجملة اللي بعدها: ${esc(L[i+1])}</p>`:''}</div><div class="ctl">${RIN('rbtn',IC.mic+`<span>سجّل الجملة ${ar(i+1)}</span>`,1,1)}<p class="tip">تنفتح الكاميرا: اضغط الزر الأحمر، قل الجملة، اضغط وقّف، وبعدها استخدام الفيديو.</p>${i?`<button class="sbtn" data-a="segback">أعد الجملة اللي قبل</button>`:''}<details><summary class="tip" style="cursor:pointer;text-decoration:underline">طرق ثانية للتسجيل</summary><p class="tip" style="text-align:start">تقدر تسجّل الشرح كله مرة وحدة بالمذكرات الصوتية: شغّل التسجيل هناك، ارجع هنا واقرأ كل الجمل، ارجع ووقّف، واحفظه في الملفات، وبعدها اختره من هنا.</p>${RIN('rlink','اختر تسجيل الشرح كله من الجوال',0)}</details><button class="sbtn" data-a="prclose">رجوع بدون حفظ</button></div></div>`}
+function micPrompter(){if(!mr)stopAll();const sh=document.getElementById('sheet');const L=promptLines(),rec=!!mr;
+ const ctl=rec?`<div class="recnow" aria-live="polite"><i></i><span id="mrt">جاري التسجيل ٠:٠٠</span></div><button class="show" data-a="micstop">وقّف واحفظ</button><button class="sbtn" data-a="micdrop">إلغاء</button>`
+ :`<button class="rbtn" data-a="micrec">${IC.mic}<span>ابدأ التسجيل</span></button><p class="tip">اضغط ابدأ، واقرأ الكلام اللي فوق بصوت واضح، وبعدها اضغط وقّف واحفظ. أول مرة يسألك الجوال تسمح للمايك، اضغط سماح.</p><button class="sbtn" data-a="prclose">رجوع</button>`;
+ sh.innerHTML=`<div class="pr" role="dialog" aria-label="سجّل بصوتي"><div class="pt"><h3>اقرأ هذا الكلام وأنت تسجّل</h3><div class="big">${L.map(x=>`<p>${esc(x)}</p>`).join('')}</div></div><div class="ctl">${ctl}</div></div>`}
+async function micStart(){const k=recKey();try{mrStream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){micBad=true;mrStream=null;prompter('المايك ما ينفتح داخل الصفحة، استعمل الكاميرا');return}
+ const mt=['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/aac'].find(t=>{try{return MediaRecorder.isTypeSupported(t)}catch(e){return false}});
+ let m;try{m=new MediaRecorder(mrStream,mt?{mimeType:mt}:undefined)}catch(e){mrStream.getTracks().forEach(t=>t.stop());mrStream=null;micBad=true;prompter('المايك ما ينفتح داخل الصفحة، استعمل الكاميرا');return}
+ const parts=[];m.ondataavailable=e=>{if(e.data&&e.data.size)parts.push(e.data)};
+ m.onstop=()=>{const st=mrStream;mrStream=null;st&&st.getTracks().forEach(t=>t.stop());const keep=m._save;document.getElementById('sheet').innerHTML='';if(keep&&parts.length)saveRec(k,new Blob(parts,{type:m.mimeType||mt||'audio/mp4'}),false)};
+ mr=m;m.start(1000);mrT=Date.now();prompter();
+ mrTick=setInterval(()=>{const el=document.getElementById('mrt');if(!el)return;const t=Math.floor((Date.now()-mrT)/1000);el.textContent='جاري التسجيل '+ar(Math.floor(t/60))+':'+ar(String(t%60).padStart(2,'0'))},500)}
+async function saveRec(k,f,conv){if(!k)return;stopAll();recBox('لحظة، أحفظ تسجيلك...');const blob=conv?await shrink(f):f;
+ rmURL(k);
+ const saved=await recPut(k,blob);
+ if(recKey()!==k)return;await recBox();
+ if(!saved){const el=document.querySelector('.recb .ok');if(el)el.textContent='تسجيلك يشتغل الحين، بس ما انحفظ في الجوال. إذا سكّرت الصفحة بيروح.'}
+ playRec(k)}
+document.addEventListener('change',async ev=>{const inp=ev.target;if(!inp.matches||!inp.matches('[data-rec]'))return;const f=inp.files&&inp.files[0];const k=recKey();if(!f||!k)return;
+ if(inp.hasAttribute('data-seg')&&ps&&ps.k===k){ps.segs[ps.i]=f;ps.i++;if(ps.i<promptLines().length){prompter();return}
+  ps.busy=1;prompter();const out=await joinSegs(ps.segs.slice(0,ps.i));ps=null;document.getElementById('sheet').innerHTML='';saveRec(k,out,false);return}
+ ps=null;document.getElementById('sheet').innerHTML='';saveRec(k,f,true)});
+
+(async()=>{try{const d=await idb();const ks=await new Promise((res,rej)=>{const q=d.transaction('r').objectStore('r').getAllKeys();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>rej(q.error)});for(const k of ks){const b=await recGet(k);if(b&&!recURL[k])recURL[k]=mkURL(b)}}catch(e){}})();
+
+/* ===== الأحداث ===== */
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+ if(a==='shut'&&ev.target!==b)return;
+ switch(a){
+ case 'back':back();break;case 'home':homeBtn();break;
+ case 'sub':go(b.dataset.k==='sci'?{v:'grades',s:'sci'}:{v:'menu',s:b.dataset.k});break;
+ case 'grades':go({v:'grades',s:V.s});break;
+ case 'practice':go({v:'practice',s:'math',q:newQ(0)});break;
+ case 'letters':go({v:'letters',s:'lang',l:null});break;
+ case 'grade':go({v:'topics',s:V.s,g:+b.dataset.i});break;
+ case 'topic':go({v:'topic',s:V.s,g:V.g,i:+b.dataset.i});break;
+ case 'prev':case 'next':stopAll();V={...V,i:V.i+(a==='next'?1:-1)};draw(true);break;
+ case 'talk':if(b.classList.contains('on'))stopAll();else if(!playRec(recKey()))say(topicLines(),hl);break;
+ case 'recdel':recDel(recKey());break;
+ case 'rectts':if(V.v==='letters')lsay(V.l,1);else say(topicLines(),hl);break;
+ case 'qtalk':if(b.classList.contains('on'))stopAll();else{const q=V.q;say([q.a+' زائد '+q.b+' يساوي '+(q.shown?q.a+q.b+'.':'كم؟')])}break;
+ case 'reveal':if(!V.q.shown){V.q={...V.q,shown:1};draw()}say(['الناتج: '+(V.q.a+V.q.b)+'.']);break;
+ case 'easy':case 'hard':stopAll();V={...V,q:newQ(a==='hard')};draw();break;
+ case 'letter':V={...V,l:+b.dataset.i};draw();lsay(V.l);break;
+ case 'lsay':lsay(V.l);break;
+ case 'hk':{const l=LETTERS[V.l];say([(l[0]==='هـ'?'ه':l[0].replace('أ','ا'))+b.dataset.h])}break;
+ case 'ai':runAI();break;
+ case 'prompt':ps=null;prompter();break;
+ case 'segback':if(ps&&ps.i>0){ps.i--;prompter()}break;
+ case 'micrec':micStart();break;
+ case 'micstop':stopMic(true);break;
+ case 'micdrop':stopMic(false);document.getElementById('sheet').innerHTML='';break;
+ case 'prclose':stopMic(false);ps=null;document.getElementById('sheet').innerHTML='';break;
+ case 'aisay':{const p=document.getElementById('aitx');if(p)say(p.textContent.split(/(?<=[.!؟?])\s+/).filter(Boolean))}break;
+ case 'voice':sheet();loadVoices();break;
+ case 'shut':document.getElementById('sheet').innerHTML='';break;
+ case 'pick':sel={k:b.dataset.k,n:b.dataset.n};try{localStorage.setItem('bv',JSON.stringify(sel))}catch(e){}sheet();updInfo();say(SAMPLE);break;
+ }});
+addEventListener('keydown',e=>{if(e.key==='Escape'){stopMic(false);document.getElementById('sheet').innerHTML=''}});
+
+/* ===== الحفظ عند التحديث وقدرات Claude ===== */
+const hot=null;
+function snap(){try{hot?.snapshot?.(()=>({V,stack}))}catch(e){}}
+const start=d=>{if(d&&d.V){V=d.V;stack=d.stack||[]}draw()};
+if(hot?.ready)hot.ready(start);else start(hot?.data??{});
+
+}
+</script>
+</body>
+</html>
